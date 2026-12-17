@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Interactive Demo</title>
+    
+    <!-- jQuery 4.1.0 JavaScript CDN link -->
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+    
+    
+    <script src="https://googleapis.com"></script>
+    <style>
+        #image {
+            transition: transform 0.3s ease;
+            max-width: 300px;
+        }
+    </style>
+    
+    <script>
+        $(document).ready(function() {
+            // Existing Demo Controls
+            $("#chngtxt").click(function() {
+                $("#heading").text("Welcome to jQuery!");
+            });
+
+            $("#chngclr").click(function() {
+                $("body").css("background-color", "red");
+            });
+
+            $("#btnhide").click(function() {
+                $("#image").hide();
+            });
+
+            $("#btnshow").click(function() {
+                $("#image").show();
+            });
+
+            $("#image").hover(
+                function() { $(this).css("transform", "scale(1.2)"); },
+                function() { $(this).css("transform", "scale(1)"); }
+            );
+
+            // Bulb Turn On Button Click (Full Image URL)
+            $("#btn-on").click(function() {
+                $("#bulb").attr("src", "https://w3schools.com");
+            });
+
+            // Bulb Turn Off Button Click (Full Image URL)
+            $("#btn-off").click(function() {
+                $("#bulb").attr("src", "https://w3schools.com");
+            });
+        });
+
+        $(document).ready(function() {
+
+      // Turn On Button: Makes bulb bright yellow and adds glow rays
+      $("#btn-on").click(function() {
+        $("#bulb-glass").attr("fill", "#ffeb3b");
+        $("#glow-rays").show();
+      });
+
+      // Turn Off Button: Makes bulb dark gray and hides glow rays
+      $("#btn-off").click(function() {
+        $("#bulb-glass").attr("fill", "#555555");
+        $("#glow-rays").hide();
+      });
+
+    });
+    </script>
+</head>
+<body>
+    <h1 id="heading">Good Morning Everyone</h1>
+    <img src="./K 2.jpg" alt="Sample Image" id="image"><br><br>
+    <button id="chngtxt">Change text</button>
+    <button id="chngclr">Change color</button>
+    <button id="btnhide">Hide</button>
+    <button id="btnshow">Show</button><br><br><br>
+
+     <br><br>
+  <h2>jQuery Light Bulb</h2>
+
+  <!-- Built-in SVG Bulb (No external images or CSS needed) -->
+  <svg width="160" height="180" viewBox="0 0 160 180">
+    <!-- Glow Rays (Hidden when off) -->
+    <g id="glow-rays" stroke="#ffeb3b" stroke-width="4" stroke-linecap="round" style="display:none;">
+      <line x1="80" y1="5" x2="80" y2="20" />
+      <line x1="25" y1="25" x2="36" y2="36" />
+      <line x1="135" y1="25" x2="124" y2="36" />
+      <line x1="10" y1="75" x2="25" y2="75" />
+      <line x1="150" y1="75" x2="135" y2="75" />
+    </g>
+
+    <!-- Bulb Glass -->
+    <circle id="bulb-glass" cx="80" cy="75" r="42" fill="#555555" stroke="#ffffff" stroke-width="2" />
+
+    <!-- Bulb Screw Base -->
+    <rect x="62" y="116" width="36" height="26" rx="4" fill="#999999" />
+  </svg>
+
+  <br><br> 
+
+    <br><br>
+
+    <!-- Two Control Buttons -->
+    <button id="btn-on">Turn On</button>
+    <button id="btn-off">Turn Off</button>
+</body>
+</html>
